@@ -3,1306 +3,1308 @@
 
 <head>
 
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-
-<meta name="google" content="notranslate">
-
-<title>@ViewData["Title"] - KiranaStoreUI</title>
-
-<!-- Bootstrap -->
-
-<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-
-<!-- Bootstrap Icons -->
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-
-<style>
-
-       header {
-           position: relative;
-           z-index: 2000;
-       }
-
-       .navbar-custom {
-           position: relative;
-           z-index: 1050;
-       }
-
-       .navbar-2nd {
-           position: relative;
-           z-index: 1000;
-       }
-
-       .profile-dropdown {
-           width: 320px;
-           border-radius: 15px;
-           overflow: hidden;
-       }
-
-       .profile-avatar {
-           width: 30px;
-           height: 30px;
-           border-radius: 50%;
-           background: #198754;
-           color: white;
-           display: flex;
-           align-items: center;
-           justify-content: center;
-           font-size: 20px;
-       }
-
-       .profile-avatar-large {
-           width: 55px;
-           height: 55px;
-           border-radius: 50%;
-           background: #198754;
-           color: white;
-           display: flex;
-           align-items: center;
-           justify-content: center;
-           font-size: 24px;
-       }
-
-       .user-profile {
-           padding: 6px 12px !important;
-           border-radius: 12px;
-           transition: all .3s;
-       }
-
-           .user-profile:hover {
-               background: rgba(25,135,84,.1);
-           }
-
-
-
-       .dropdown-item:hover {
-           background: #f8f9fa;
-       }
-
-       /* ===========================
-                          WHITE GLASS THEME
-                       =========================== */
-       html, body {
-           /* Prevent any accidental horizontal scroll on small screens
-                      caused by fixed-width children (dropdowns, dividers, etc.) */
-           overflow-x: hidden;
-           max-width: 100%;
-       }
-
-       body {
-           min-height: 100vh;
-           margin: 0;
-           padding: 0;
-           background: radial-gradient(circle at top left, rgba(59,130,246,.35), transparent 35%), radial-gradient(circle at top right, rgba(236,72,153,.25), transparent 30%), radial-gradient(circle at bottom, rgba(16,185,129,.25), transparent 35%), #eef4ff;
-           background-attachment: fixed;
-           top: 0 !important;
-       }
-
-       /* ===========================
-                          HEADER
-                       =========================== */
-
-       header {
-           position: relative;
-           z-index: 9999;
-       }
-
-       /* ===========================
-                          FIRST NAVBAR
-                       =========================== */
-
-
-
-       .navbar-custom::before {
-           content: "";
-           position: absolute;
-           inset: 0;
-           border-radius: inherit;
-           /* background: linear-gradient( 135deg, rgba(255,255,255,.5), rgba(255,255,255,.05) ); */
-           pointer-events: none;
-       }
-
-       /* Allow the brand row to shrink and wrap gracefully instead of
-                  forcing full-size logos/text on narrow screens */
-       .navbar-custom .container-fluid {
-           column-gap: 10px;
-           row-gap: 8px;
-       }
-
-       .navbar-brand {
-           min-width: 0; /* allow flex children to shrink below content size */
-       }
-
-           .navbar-brand img {
-               flex-shrink: 0;
-           }
-
-           .navbar-brand span {
-               white-space: nowrap;
-           }
-
-       /* ===========================
-                          SECOND NAVBAR
-                       =========================== */
-
-       .navbar-2nd {
-           background: rgba(255,255,255,.12);
-           backdrop-filter: blur(25px);
-           border: 1px solid rgba(255,255,255,.35);
-           box-shadow: 0 8px 24px rgba(0,0,0,.08);
-       }
-
-       /* ===========================
-                          LINKS
-                       =========================== */
-
-       .nav-link {
-           color: #1e293b !important;
-           font-weight: 600;
-           border-radius: 10px;
-           transition: all .3s ease;
-       }
-
-           .nav-link:hover {
-               background: rgba(255,255,255,.45);
-               transform: translateY(-2px);
-           }
-
-       /* ===========================
-                          USER PROFILE
-                       =========================== */
-
-       .user-profile {
-           background: rgba(255,255,255,.25);
-           border: 1px solid rgba(255,255,255,.35);
-           border-radius: 14px;
-           padding: 6px 12px !important;
-       }
-
-           .user-profile:hover {
-               background: rgba(255,255,255,.45);
-           }
-
-       /* ===========================
-                          DROPDOWN
-                       =========================== */
-
-       .profile-dropdown,
-       .dropdown-menu {
-           background: rgba(255,255,255,.45);
-           backdrop-filter: blur(25px);
-           -webkit-backdrop-filter: blur(25px);
-           border: 1px solid rgba(255,255,255,.5);
-           border-radius: 18px;
-           box-shadow: 0 12px 40px rgba(0,0,0,.12);
-           z-index: 10000 !important;
-           /* Never let a dropdown push the page wider than the viewport */
-           max-width: calc(100vw - 20px);
-       }
-
-       .dropdown-item {
-           border-radius: 10px;
-           color: #1e293b;
-           transition: .3s;
-       }
-
-           .dropdown-item:hover {
-               background: rgba(255,255,255,.55);
-               color: #0f172a;
-           }
-
-       /* ===========================
-                          SUBMENU
-                       =========================== */
-
-       .submenu {
-           background: rgba(255,255,255,.45);
-           backdrop-filter: blur(25px);
-           -webkit-backdrop-filter: blur(25px);
-           border: 1px solid rgba(255,255,255,.5);
-           border-radius: 18px;
-           z-index: 10001 !important;
-       }
-
-       /* ===========================
-                          PROFILE AVATAR
-                       =========================== */
-
-       .profile-avatar,
-       .profile-avatar-large {
-           background: linear-gradient( 135deg, #60a5fa, #38bdf8 );
-           color: white;
-           box-shadow: 0 0 15px rgba(96,165,250,.35);
-       }
-
-       /* ===========================
-                          BODY CONTAINER
-                       =========================== */
-
-       #Body {
-           width: 98%;
-           max-width: none;
-           margin: 15px auto;
-           background: rgba(255,255,255,.10);
-           backdrop-filter: blur(30px);
-           border-radius: 24px;
-           box-shadow: 0 15px 40px rgba(0,0,0,.08);
-           padding: 25px;
-       }
-
-       /* ===========================
-                          DATE
-                       =========================== */
-
-       .navbar-date {
-           color: #334155;
-           font-size: 14px;
-           font-weight: 600;
-           padding-right: 15px;
-       }
-
-       /* Glass Settings */
-
-       .glass-settings {
-           width: 340px;
-           background: rgba(255,255,255,.55);
-           backdrop-filter: blur(30px);
-           -webkit-backdrop-filter: blur(30px);
-           border: 1px solid rgba(255,255,255,.6);
-           border-radius: 20px;
-           overflow: hidden;
-           box-shadow: 0 20px 45px rgba(0,0,0,.15);
-       }
-
-       .glass-header {
-           background: linear-gradient( 135deg, rgba(255,255,255,.45), rgba(255,255,255,.15) );
-       }
-
-       .glass-icon {
-           width: 60px;
-           height: 60px;
-           border-radius: 18px;
-           background: linear-gradient(135deg,#4facfe,#00c6fb);
-           color: #fff;
-           display: flex;
-           align-items: center;
-           justify-content: center;
-           font-size: 26px;
-           box-shadow: 0 10px 25px rgba(79,172,254,.35);
-       }
-
-       .glass-language {
-           background: rgba(255,255,255,.35);
-           border: 1px solid rgba(255,255,255,.55);
-       }
-
-       .glass-settings .btn-success {
-           border: none;
-           background: linear-gradient(135deg,#22c55e,#16a34a);
-           box-shadow: 0 8px 20px rgba(34,197,94,.35);
-           transition: .3s;
-       }
-
-           .glass-settings .btn-success:hover {
-               transform: translateY(-2px);
-               box-shadow: 0 12px 25px rgba(34,197,94,.45);
-           }
-
-       .glass-settings .form-check-input {
-           width: 3rem;
-           height: 1.5rem;
-           cursor: pointer;
-       }
-
-           .glass-settings .form-check-input:checked {
-               background-color: #22c55e;
-               border-color: #22c55e;
-           }
-
-           .glass-settings .form-check-input:focus {
-               box-shadow: none;
-           }
-
-       .glass-settings h6 {
-           color: #0f172a;
-       }
-
-       .glass-settings .text-muted {
-           font-size: .8rem;
-       }
-
-       .glass-settings li {
-           transition: .3s;
-       }
-
-           .glass-settings li:hover {
-               background: rgba(255,255,255,.18);
-           }
-
-       /* ===========================
-                          LOGO TEXT
-                       =========================== */
-
-       .navbar-brand,
-       .navbar-brand span {
-           color: #0f172a !important;
-       }
-
-       /* ===================================
-                          Footer
-                       ====================================*/
-
-       footer {
-           margin-top: 20px;
-       }
-
-       /* ===================================
-                       Hide Google Translate Branding
-                       =================================== */
-
-       .goog-te-banner-frame.skiptranslate,
-       iframe.skiptranslate {
-           display: none !important;
-       }
-
-       body {
-           top: 0px !important;
-       }
-
-       .goog-logo-link,
-       .goog-te-gadget span,
-       .goog-te-gadget-simple img {
-           display: none !important;
-       }
-
-       .goog-te-gadget {
-           color: transparent !important;
-           font-size: 0px !important;
-       }
-
-
-       /* ===================================
-                  Transparent Google Translate
-               ===================================*/
-
-       .goog-te-combo {
-           width: 130px !important;
-           max-width: 100%;
-           padding: 4px 6px !important;
-           background: transparent !important;
-           border: none !important;
-           color: black !important;
-           font-size: 13px !important;
-           font-weight: 600 !important;
-           cursor: pointer;
-           outline: none !important;
-           box-shadow: none !important;
-       }
-
-           /* Dropdown Arrow */
-
-           .goog-te-combo option {
-               color: black !important;
-           }
-
-       .dropend:hover > .dropdown-menu {
-           display: block;
-           top: 0;
-           left: 100%;
-           margin-top: -1px;
-       }
-
-       .dropdown-header {
-           font-weight: 600;
-           color: #198754;
-       }
-
-       /* Focus Effect */
-
-       .goog-te-combo:focus {
-           outline: none !important;
-           box-shadow: none !important;
-       }
-
-       /* Hide Google Branding */
-
-       .goog-logo-link,
-       .goog-te-gadget span,
-       .goog-te-gadget-simple img {
-           display: none !important;
-       }
-
-       .goog-te-gadget {
-           color: transparent !important;
-           font-size: 0 !important;
-       }
-
-       .profile-dropdown {
-           overflow: visible;
-       }
-
-       .submenu {
-           display: none;
-           position: absolute;
-           top: 0;
-           right: 100%;
-           left: auto;
-           margin-right: 10px;
-           min-width: 300px;
-           background: #fff;
-           border-radius: 12px;
-           box-shadow: 0 8px 20px rgba(0,0,0,.15);
-           z-index: 9999 !important;
-       }
-
-       .dropdown-submenu:hover > .submenu {
-           display: block;
-       }
-
-       .dropdown-submenu {
-           position: relative;
-       }
-
-           /* This keeps submenu open even when moving cursor */
-           .dropdown-submenu:hover > .submenu {
-               display: block;
-               animation: fadeIn 0.15s ease-in-out;
-           }
-
-       @@keyframes fadeIn {
-           from {
-               opacity: 0;
-               transform: translateX(10px);
-           }
-
-           to {
-               opacity: 1;
-               transform: translateX(0);
-           }
-       }
-
-       .glass-footer {
-           width: 98%;
-           margin: 20px auto 40px auto;
-           background: rgba(255,255,255,.10);
-           backdrop-filter: blur(30px);
-           -webkit-backdrop-filter: blur(30px);
-           border-radius: 24px;
-           box-shadow: 0 15px 40px rgba(0,0,0,.08);
-           border: 1px solid rgba(255,255,255,.20);
-           color: #0f172a;
-       }
-
-       /* ===================================
-                          Responsive tweaks (mobile / tablet)
-                       ===================================*/
-
-       @@media (max-width: 991.98px) {
-
-           .navbar-custom .container-fluid {
-               flex-wrap: wrap;
-               row-gap: 10px;
-           }
-
-           .navbar-nav.mb-lg-0 {
-               width: auto;
-               align-items: flex-end;
-           }
-
-           .navbar-2nd .navbar-nav {
-               width: 100%;
-           }
-
-           #Body {
-               width: 96%;
-               padding: 15px;
-           }
-           /* Give second-navbar links breathing room and bigger tap
-                      targets once they're stacked vertically inside the
-                      collapsed menu */
-           .navbar-2nd .nav-link {
-               padding: 10px 12px !important;
-           }
-
-           .navbar-2nd .navbar-nav.text-success {
-               margin-top: 6px;
-               border-top: 1px solid rgba(0,0,0,.08);
-               padding-top: 8px;
-           }
-
-           .navbar-date {
-               padding-right: 0;
-           }
-       }
-
-       @@media (max-width: 767.98px) {
-           /* Shrink the branding block so two logos + text fit
-                      comfortably next to the profile control */
-           .navbar-brand img {
-               height: 34px !important;
-           }
-
-           .navbar-brand span {
-               font-size: 12px !important;
-           }
-
-               .navbar-brand span small {
-                   font-size: 10px !important;
-               }
-
-           .user-profile .fw-semibold {
-               font-size: 14px;
-           }
-
-           .user-profile small {
-               font-size: 11px;
-           }
-       }
-
-       @@media (max-width: 575.98px) {
-
-           .navbar-brand span {
-               font-size: 13px !important;
-           }
-
-           .profile-dropdown {
-               width: 90vw;
-               max-width: 320px;
-           }
-           /* Submenus can't rely on hover on touch screens, and
-                              a side-flyout submenu can run off-screen on narrow
-                              viewports, so stack it under its parent instead. */
-           .submenu {
-               position: static !important;
-               box-shadow: none;
-               min-width: 100%;
-               margin: 6px 0 0 0 !important;
-               border-radius: 10px;
-           }
-           /* Trim the branding row further so it never wraps mid-word
-                      or forces horizontal scroll on small phones */
-           .navbar-custom .container-fluid > .d-flex.align-items-center.flex-wrap {
-               gap: 6px;
-           }
-
-           .navbar-brand img {
-               height: 28px !important;
-               margin-right: 6px !important;
-           }
-           /* Hide the small "IT Solution" tagline and the vertical
-                      divider on very small screens to save horizontal space */
-           .navbar-brand small {
-               display: none;
-           }
-
-           .navbar-brand + .navbar-brand {
-               margin-left: 0;
-           }
-
-           div[style*="width:2px"] {
-               display: none;
-           }
-
-           .profile-avatar {
-               width: 26px;
-               height: 26px;
-               font-size: 16px;
-           }
-           /* Collapse the name/role text next to the avatar so the
-                      profile control never overflows the header on phones */
-           .user-profile .ms-2 {
-               max-width: 90px;
-               overflow: hidden;
-           }
-
-               .user-profile .ms-2 .fw-semibold {
-                   white-space: nowrap;
-                   overflow: hidden;
-                   text-overflow: ellipsis;
-               }
-
-               .user-profile .ms-2 small {
-                   display: none;
-               }
-
-           #Body {
-               width: 94%;
-               padding: 12px;
-               border-radius: 16px;
-           }
-
-           .glass-footer {
-               width: 94%;
-           }
-       }
-
-       @@media (max-width: 400px) {
-           /* On the smallest phones, only keep the primary
-                      "Kirana Store" brand visible to avoid crowding */
-           .navbar-brand:first-of-type {
-               display: none;
-           }
-       }
-
-       /* Click-to-open submenu state (used on touch devices via JS,
-                          works alongside the existing hover behaviour on desktop) */
-       .dropdown-submenu.show > .submenu {
-           display: block;
-           animation: fadeIn 0.15s ease-in-out;
-       }
-
-
-       /* ===================================
-                  MOBILE SLIDE-IN SIDEBAR (2nd navbar)
-               ===================================*/
-
-       .mobile-nav-backdrop {
-           display: none;
-           position: fixed;
-           inset: 0;
-           background: rgba(15,23,42,.45);
-           z-index: 10040;
-           opacity: 0;
-           transition: opacity .3s ease;
-       }
-
-           .mobile-nav-backdrop.show {
-               display: block;
-               opacity: 1;
-           }
-
-       /* Custom hamburger — visible by default without relying on
-          Bootstrap's navbar-light/navbar-dark icon classes */
-       .navbar-toggler.custom-toggler {
-           border: none;
-           background: transparent;
-           box-shadow: none !important;
-           padding: 4px 8px;
-           line-height: 1;
-       }
-
-           .navbar-toggler.custom-toggler i {
-               font-size: 28px;
-               color: #198754;
-           }
-
-           .navbar-toggler.custom-toggler:focus {
-               box-shadow: none !important;
-           }
-
-       .mobile-nav-header {
-           display: flex;
-           align-items: center;
-           justify-content: space-between;
-           padding: 14px 16px;
-           border-bottom: 1px solid rgba(0,0,0,.08);
-           margin-bottom: 8px;
-       }
-
-       @@media (max-width: 991.98px) {
-
-           #navbarNav {
-               position: fixed;
-               top: 0;
-               left: 0;
-               height: 100vh;
-               width: 280px;
-               max-width: 85vw;
-               background: rgba(255,255,255,.98);
-               backdrop-filter: blur(25px);
-               -webkit-backdrop-filter: blur(25px);
-               box-shadow: 8px 0 30px rgba(0,0,0,.15);
-               z-index: 10050;
-               overflow-y: auto;
-               padding: 0 12px 20px 12px;
-               transform: translateX(-100%);
-               transition: transform .3s ease;
-               display: block;
-           }
-
-               #navbarNav.show-mobile {
-                   transform: translateX(0);
-               }
-
-               #navbarNav .navbar-nav {
-                   width: 100%;
-               }
-
-               #navbarNav .nav-link {
-                   padding: 12px 10px !important;
-                   border-bottom: 1px solid rgba(0,0,0,.05);
-               }
-       }
-
-       @@media (min-width: 992px) {
-
-           #navbarNav {
-               position: static;
-               height: auto;
-               width: auto;
-               max-width: none;
-               background: transparent;
-               box-shadow: none;
-               transform: none;
-               padding: 0;
-               overflow: visible;
-           }
-
-           .mobile-nav-backdrop {
-               display: none !important;
-           }
-       }
-
-       /* ===================================
-                  Professional Loader
-               ===================================*/
-
-       #loader-container {
-           position: fixed;
-           inset: 0;
-           background: rgba(25,135,84,0.15);
-           backdrop-filter: blur(4px);
-           -webkit-backdrop-filter: blur(4px);
-           z-index: 99999;
-           display: flex;
-           justify-content: center;
-           align-items: center;
-       }
-
-           #loader-container.hide {
-               opacity: 0;
-               visibility: hidden;
-               pointer-events: none;
-           }
-
-       .loader {
-           width: 48px;
-           height: 48px;
-           display: inline-block;
-           position: relative;
-           transform: rotate(45deg);
-       }
-
-           .loader::before {
-               content: '';
-               box-sizing: border-box;
-               width: 24px;
-               height: 24px;
-               position: absolute;
-               left: 0;
-               top: -24px;
-               animation: animloader 4s ease infinite;
-           }
-
-           .loader::after {
-               content: '';
-               box-sizing: border-box;
-               position: absolute;
-               left: 0;
-               top: 0;
-               width: 24px;
-               height: 24px;
-               background: white;
-               box-shadow: 0 0 15px rgba(0,0,0,.2);
-               animation: animloader2 2s ease infinite;
-           }
-
-       @@keyframes animloader {
-           0% {
-               box-shadow: 0 24px rgba(255,255,255,0), 24px 24px rgba(255,255,255,0), 24px 48px rgba(255,255,255,0), 0 48px rgba(255,255,255,0);
-           }
-
-           50% {
-               box-shadow: 0 24px white, 24px 24px white, 24px 48px white, 0 48px white;
-           }
-
-           100% {
-               box-shadow: 0 24px rgba(255,255,255,0), 24px 24px rgba(255,255,255,0), 24px 48px rgba(255,255,255,0), 0 48px rgba(255,255,255,0);
-           }
-       }
-
-       @@keyframes animloader2 {
-           0% {
-               transform: translate(0,0);
-           }
-
-           25% {
-               transform: translate(100%,0);
-           }
-
-           50% {
-               transform: translate(100%,100%);
-           }
-
-           75% {
-               transform: translate(0,100%);
-           }
-
-           100% {
-               transform: translate(0,0);
-           }
-       }
-
-       .loader-content {
-           display: flex;
-           flex-direction: column;
-           align-items: center;
-           justify-content: center;
-           text-align: center;
-       }
-
-
-
-           /* Move text upward */
-           .loader-content h4,
-           .loader-content small {
-               transform: translateY(-20px);
-           }
-
-       #loader-container {
-           transition: all .4s ease;
-       }
-
-           #loader-container.hide {
-               opacity: 0;
-               visibility: hidden;
-               pointer-events: none;
-           }
-   </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <meta name="google" content="notranslate">
+
+    <title>@ViewData["Title"] - KiranaStoreUI</title>
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+
+            header {
+                position: relative;
+                z-index: 2000;
+            }
+
+            .navbar-custom {
+                position: relative;
+                z-index: 1050;
+            }
+
+            .navbar-2nd {
+                position: relative;
+                z-index: 1000;
+            }
+
+            .profile-dropdown {
+                width: 320px;
+                border-radius: 15px;
+                overflow: hidden;
+            }
+
+            .profile-avatar {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: #198754;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+            }
+
+            .profile-avatar-large {
+                width: 55px;
+                height: 55px;
+                border-radius: 50%;
+                background: #198754;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+            }
+
+            .user-profile {
+                padding: 6px 12px !important;
+                border-radius: 12px;
+                transition: all .3s;
+            }
+
+                .user-profile:hover {
+                    background: rgba(25,135,84,.1);
+                }
+
+
+
+            .dropdown-item:hover {
+                background: #f8f9fa;
+            }
+
+            /* ===========================
+                                      WHITE GLASS THEME
+                                   =========================== */
+            html, body {
+                /* Prevent any accidental horizontal scroll on small screens
+                                  caused by fixed-width children (dropdowns, dividers, etc.) */
+                overflow-x: hidden;
+                max-width: 100%;
+            }
+
+            body {
+                min-height: 100vh;
+                margin: 0;
+                padding: 0;
+                background: radial-gradient(circle at top left, rgba(59,130,246,.35), transparent 35%), radial-gradient(circle at top right, rgba(236,72,153,.25), transparent 30%), radial-gradient(circle at bottom, rgba(16,185,129,.25), transparent 35%), #eef4ff;
+                background-attachment: fixed;
+                top: 0 !important;
+            }
+
+            /* ===========================
+                                      HEADER
+                                   =========================== */
+
+            header {
+                position: relative;
+                z-index: 9999;
+            }
+
+            /* ===========================
+                                      FIRST NAVBAR
+                                   =========================== */
+
+
+
+            .navbar-custom::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                /* background: linear-gradient( 135deg, rgba(255,255,255,.5), rgba(255,255,255,.05) ); */
+                pointer-events: none;
+            }
+
+            /* Allow the brand row to shrink and wrap gracefully instead of
+                              forcing full-size logos/text on narrow screens */
+            .navbar-custom .container-fluid {
+                column-gap: 10px;
+                row-gap: 8px;
+            }
+
+            .navbar-brand {
+                min-width: 0; /* allow flex children to shrink below content size */
+            }
+
+                .navbar-brand img {
+                    flex-shrink: 0;
+                }
+
+                .navbar-brand span {
+                    white-space: nowrap;
+                }
+
+            /* ===========================
+                                      SECOND NAVBAR
+                                   =========================== */
+
+            .navbar-2nd {
+                background: rgba(255,255,255,.12);
+                backdrop-filter: blur(25px);
+                border: 1px solid rgba(255,255,255,.35);
+                box-shadow: 0 8px 24px rgba(0,0,0,.08);
+            }
+
+            /* ===========================
+                                      LINKS
+                                   =========================== */
+
+            .nav-link {
+                color: #1e293b !important;
+                font-weight: 600;
+                border-radius: 10px;
+                transition: all .3s ease;
+            }
+
+                .nav-link:hover {
+                    background: rgba(255,255,255,.45);
+                    transform: translateY(-2px);
+                }
+
+            /* ===========================
+                                      USER PROFILE
+                                   =========================== */
+
+            .user-profile {
+                background: rgba(255,255,255,.25);
+                border: 1px solid rgba(255,255,255,.35);
+                border-radius: 14px;
+                padding: 6px 12px !important;
+            }
+
+                .user-profile:hover {
+                    background: rgba(255,255,255,.45);
+                }
+
+            /* ===========================
+                                      DROPDOWN
+                                   =========================== */
+
+            .profile-dropdown,
+            .dropdown-menu {
+                background: rgba(255,255,255,.45);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                border: 1px solid rgba(255,255,255,.5);
+                border-radius: 18px;
+                box-shadow: 0 12px 40px rgba(0,0,0,.12);
+                z-index: 10000 !important;
+                /* Never let a dropdown push the page wider than the viewport */
+                max-width: calc(100vw - 20px);
+            }
+
+            .dropdown-item {
+                border-radius: 10px;
+                color: #1e293b;
+                transition: .3s;
+            }
+
+                .dropdown-item:hover {
+                    background: rgba(255,255,255,.55);
+                    color: #0f172a;
+                }
+
+            /* ===========================
+                                      SUBMENU
+                                   =========================== */
+
+            .submenu {
+                background: rgba(255,255,255,.45);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                border: 1px solid rgba(255,255,255,.5);
+                border-radius: 18px;
+                z-index: 10001 !important;
+            }
+
+            /* ===========================
+                                      PROFILE AVATAR
+                                   =========================== */
+
+            .profile-avatar,
+            .profile-avatar-large {
+                background: linear-gradient( 135deg, #60a5fa, #38bdf8 );
+                color: white;
+                box-shadow: 0 0 15px rgba(96,165,250,.35);
+            }
+
+            /* ===========================
+                                      BODY CONTAINER
+                                   =========================== */
+
+            #Body {
+                width: 98%;
+                max-width: none;
+                margin: 15px auto;
+                background: rgba(255,255,255,.10);
+                backdrop-filter: blur(30px);
+                border-radius: 24px;
+                box-shadow: 0 15px 40px rgba(0,0,0,.08);
+                padding: 25px;
+            }
+
+            /* ===========================
+                                      DATE
+                                   =========================== */
+
+            .navbar-date {
+                color: #334155;
+                font-size: 14px;
+                font-weight: 600;
+                padding-right: 15px;
+            }
+
+            /* Glass Settings */
+
+            .glass-settings {
+                width: 340px;
+                background: rgba(255,255,255,.55);
+                backdrop-filter: blur(30px);
+                -webkit-backdrop-filter: blur(30px);
+                border: 1px solid rgba(255,255,255,.6);
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: 0 20px 45px rgba(0,0,0,.15);
+            }
+
+            .glass-header {
+                background: linear-gradient( 135deg, rgba(255,255,255,.45), rgba(255,255,255,.15) );
+            }
+
+            .glass-icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 18px;
+                background: linear-gradient(135deg,#4facfe,#00c6fb);
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 26px;
+                box-shadow: 0 10px 25px rgba(79,172,254,.35);
+            }
+
+            .glass-language {
+                background: rgba(255,255,255,.35);
+                border: 1px solid rgba(255,255,255,.55);
+            }
+
+            .glass-settings .btn-success {
+                border: none;
+                background: linear-gradient(135deg,#22c55e,#16a34a);
+                box-shadow: 0 8px 20px rgba(34,197,94,.35);
+                transition: .3s;
+            }
+
+                .glass-settings .btn-success:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 12px 25px rgba(34,197,94,.45);
+                }
+
+            .glass-settings .form-check-input {
+                width: 3rem;
+                height: 1.5rem;
+                cursor: pointer;
+            }
+
+                .glass-settings .form-check-input:checked {
+                    background-color: #22c55e;
+                    border-color: #22c55e;
+                }
+
+                .glass-settings .form-check-input:focus {
+                    box-shadow: none;
+                }
+
+            .glass-settings h6 {
+                color: #0f172a;
+            }
+
+            .glass-settings .text-muted {
+                font-size: .8rem;
+            }
+
+            .glass-settings li {
+                transition: .3s;
+            }
+
+                .glass-settings li:hover {
+                    background: rgba(255,255,255,.18);
+                }
+
+            /* ===========================
+                                      LOGO TEXT
+                                   =========================== */
+
+            .navbar-brand,
+            .navbar-brand span {
+                color: #0f172a !important;
+            }
+
+            /* ===================================
+                                      Footer
+                                   ====================================*/
+
+            footer {
+                margin-top: 20px;
+            }
+
+            /* ===================================
+                                   Hide Google Translate Branding
+                                   =================================== */
+
+            .goog-te-banner-frame.skiptranslate,
+            iframe.skiptranslate {
+                display: none !important;
+            }
+
+            body {
+                top: 0px !important;
+            }
+
+            .goog-logo-link,
+            .goog-te-gadget span,
+            .goog-te-gadget-simple img {
+                display: none !important;
+            }
+
+            .goog-te-gadget {
+                color: transparent !important;
+                font-size: 0px !important;
+            }
+
+
+            /* ===================================
+                              Transparent Google Translate
+                           ===================================*/
+
+            .goog-te-combo {
+                width: 130px !important;
+                max-width: 100%;
+                padding: 4px 6px !important;
+                background: transparent !important;
+                border: none !important;
+                color: black !important;
+                font-size: 13px !important;
+                font-weight: 600 !important;
+                cursor: pointer;
+                outline: none !important;
+                box-shadow: none !important;
+            }
+
+                /* Dropdown Arrow */
+
+                .goog-te-combo option {
+                    color: black !important;
+                }
+
+            .dropend:hover > .dropdown-menu {
+                display: block;
+                top: 0;
+                left: 100%;
+                margin-top: -1px;
+            }
+
+            .dropdown-header {
+                font-weight: 600;
+                color: #198754;
+            }
+
+            /* Focus Effect */
+
+            .goog-te-combo:focus {
+                outline: none !important;
+                box-shadow: none !important;
+            }
+
+            /* Hide Google Branding */
+
+            .goog-logo-link,
+            .goog-te-gadget span,
+            .goog-te-gadget-simple img {
+                display: none !important;
+            }
+
+            .goog-te-gadget {
+                color: transparent !important;
+                font-size: 0 !important;
+            }
+
+            .profile-dropdown {
+                overflow: visible;
+            }
+
+            .submenu {
+                display: none;
+                position: absolute;
+                top: 0;
+                right: 100%;
+                left: auto;
+                margin-right: 10px;
+                min-width: 300px;
+                background: #fff;
+                border-radius: 12px;
+                box-shadow: 0 8px 20px rgba(0,0,0,.15);
+                z-index: 9999 !important;
+            }
+
+            .dropdown-submenu:hover > .submenu {
+                display: block;
+            }
+
+            .dropdown-submenu {
+                position: relative;
+            }
+
+                /* This keeps submenu open even when moving cursor */
+                .dropdown-submenu:hover > .submenu {
+                    display: block;
+                    animation: fadeIn 0.15s ease-in-out;
+                }
+
+            @@keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateX(10px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            .glass-footer {
+                width: 98%;
+                margin: 20px auto 40px auto;
+                background: rgba(255,255,255,.10);
+                backdrop-filter: blur(30px);
+                -webkit-backdrop-filter: blur(30px);
+                border-radius: 24px;
+                box-shadow: 0 15px 40px rgba(0,0,0,.08);
+                border: 1px solid rgba(255,255,255,.20);
+                color: #0f172a;
+            }
+
+            /* ===================================
+                                      Responsive tweaks (mobile / tablet)
+                                   ===================================*/
+
+            @@media (max-width: 991.98px) {
+
+                .navbar-custom .container-fluid {
+                    flex-wrap: wrap;
+                    row-gap: 10px;
+                }
+
+                .navbar-nav.mb-lg-0 {
+                    width: auto;
+                    align-items: flex-end;
+                }
+
+                .navbar-2nd .navbar-nav {
+                    width: 100%;
+                }
+
+                #Body {
+                    width: 96%;
+                    padding: 15px;
+                }
+                /* Give second-navbar links breathing room and bigger tap
+                                  targets once they're stacked vertically inside the
+                                  collapsed menu */
+                .navbar-2nd .nav-link {
+                    padding: 10px 12px !important;
+                }
+
+                .navbar-2nd .navbar-nav.text-success {
+                    margin-top: 6px;
+                    border-top: 1px solid rgba(0,0,0,.08);
+                    padding-top: 8px;
+                }
+
+                .navbar-date {
+                    padding-right: 0;
+                }
+            }
+
+            @@media (max-width: 767.98px) {
+                /* Shrink the branding block so two logos + text fit
+                                  comfortably next to the profile control */
+                .navbar-brand img {
+                    height: 34px !important;
+                }
+
+                .navbar-brand span {
+                    font-size: 12px !important;
+                }
+
+                    .navbar-brand span small {
+                        font-size: 10px !important;
+                    }
+
+                .user-profile .fw-semibold {
+                    font-size: 14px;
+                }
+
+                .user-profile small {
+                    font-size: 11px;
+                }
+            }
+
+            @@media (max-width: 575.98px) {
+
+                .navbar-brand span {
+                    font-size: 13px !important;
+                }
+
+                .profile-dropdown {
+                    width: 90vw;
+                    max-width: 320px;
+                }
+                /* Submenus can't rely on hover on touch screens, and
+                                          a side-flyout submenu can run off-screen on narrow
+                                          viewports, so stack it under its parent instead. */
+                .submenu {
+                    position: static !important;
+                    box-shadow: none;
+                    min-width: 100%;
+                    margin: 6px 0 0 0 !important;
+                    border-radius: 10px;
+                }
+                /* Trim the branding row further so it never wraps mid-word
+                                  or forces horizontal scroll on small phones */
+                .navbar-custom .container-fluid > .d-flex.align-items-center.flex-wrap {
+                    gap: 6px;
+                }
+
+                .navbar-brand img {
+                    height: 28px !important;
+                    margin-right: 6px !important;
+                }
+                /* Hide the small "IT Solution" tagline and the vertical
+                                  divider on very small screens to save horizontal space */
+                .navbar-brand small {
+                    display: none;
+                }
+
+                .navbar-brand + .navbar-brand {
+                    margin-left: 0;
+                }
+
+                div[style*="width:2px"] {
+                    display: none;
+                }
+
+                .profile-avatar {
+                    width: 26px;
+                    height: 26px;
+                    font-size: 16px;
+                }
+                /* Collapse the name/role text next to the avatar so the
+                                  profile control never overflows the header on phones */
+                .user-profile .ms-2 {
+                    max-width: 90px;
+                    overflow: hidden;
+                }
+
+                    .user-profile .ms-2 .fw-semibold {
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    .user-profile .ms-2 small {
+                        display: none;
+                    }
+
+                #Body {
+                    width: 94%;
+                    padding: 12px;
+                    border-radius: 16px;
+                }
+
+                .glass-footer {
+                    width: 94%;
+                }
+            }
+
+            @@media (max-width: 400px) {
+                /* On the smallest phones, only keep the primary
+                                  "Kirana Store" brand visible to avoid crowding */
+                .navbar-brand:first-of-type {
+                    display: none;
+                }
+            }
+
+            /* Click-to-open submenu state (used on touch devices via JS,
+                                      works alongside the existing hover behaviour on desktop) */
+            .dropdown-submenu.show > .submenu {
+                display: block;
+                animation: fadeIn 0.15s ease-in-out;
+            }
+
+
+            /* ===================================
+                              MOBILE SLIDE-IN SIDEBAR (2nd navbar)
+                           ===================================*/
+
+            .mobile-nav-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(15,23,42,.45);
+                z-index: 10040;
+                opacity: 0;
+                transition: opacity .3s ease;
+            }
+
+                .mobile-nav-backdrop.show {
+                    display: block;
+                    opacity: 1;
+                }
+
+            /* Custom hamburger — visible by default without relying on
+                      Bootstrap's navbar-light/navbar-dark icon classes */
+            .navbar-toggler.custom-toggler {
+                border: none;
+                background: transparent;
+                box-shadow: none !important;
+                padding: 4px 8px;
+                line-height: 1;
+            }
+
+                .navbar-toggler.custom-toggler i {
+                    font-size: 28px;
+                    color: #198754;
+                }
+
+                .navbar-toggler.custom-toggler:focus {
+                    box-shadow: none !important;
+                }
+
+            .mobile-nav-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 16px;
+                border-bottom: 1px solid rgba(0,0,0,.08);
+                margin-bottom: 8px;
+            }
+
+            @@media (max-width: 991.98px) {
+
+                #navbarNav {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    height: 100vh;
+                    width: 280px;
+                    max-width: 85vw;
+                    background: rgba(255,255,255,.98);
+                    backdrop-filter: blur(25px);
+                    -webkit-backdrop-filter: blur(25px);
+                    box-shadow: 8px 0 30px rgba(0,0,0,.15);
+                    z-index: 10050;
+                    overflow-y: auto;
+                    padding: 0 12px 20px 12px;
+                    transform: translateX(-100%);
+                    transition: transform .3s ease;
+                    display: block;
+                }
+
+                    #navbarNav.show-mobile {
+                        transform: translateX(0);
+                    }
+
+                    #navbarNav .navbar-nav {
+                        width: 100%;
+                    }
+
+                    #navbarNav .nav-link {
+                        padding: 12px 10px !important;
+                        border-bottom: 1px solid rgba(0,0,0,.05);
+                    }
+            }
+
+            @@media (min-width: 992px) {
+
+                #navbarNav {
+                    position: static;
+                    height: auto;
+                    width: auto;
+                    max-width: none;
+                    background: transparent;
+                    box-shadow: none;
+                    transform: none;
+                    padding: 0;
+                    overflow: visible;
+                }
+
+                .mobile-nav-backdrop {
+                    display: none !important;
+                }
+            }
+
+            /* ===================================
+                              Professional Loader
+                           ===================================*/
+
+            #loader-container {
+                position: fixed;
+                inset: 0;
+                background: rgba(25,135,84,0.15);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+                z-index: 99999;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+                #loader-container.hide {
+                    opacity: 0;
+                    visibility: hidden;
+                    pointer-events: none;
+                }
+
+            .loader {
+                width: 48px;
+                height: 48px;
+                display: inline-block;
+                position: relative;
+                transform: rotate(45deg);
+            }
+
+                .loader::before {
+                    content: '';
+                    box-sizing: border-box;
+                    width: 24px;
+                    height: 24px;
+                    position: absolute;
+                    left: 0;
+                    top: -24px;
+                    animation: animloader 4s ease infinite;
+                }
+
+                .loader::after {
+                    content: '';
+                    box-sizing: border-box;
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 24px;
+                    height: 24px;
+                    background: white;
+                    box-shadow: 0 0 15px rgba(0,0,0,.2);
+                    animation: animloader2 2s ease infinite;
+                }
+
+            @@keyframes animloader {
+                0% {
+                    box-shadow: 0 24px rgba(255,255,255,0), 24px 24px rgba(255,255,255,0), 24px 48px rgba(255,255,255,0), 0 48px rgba(255,255,255,0);
+                }
+
+                50% {
+                    box-shadow: 0 24px white, 24px 24px white, 24px 48px white, 0 48px white;
+                }
+
+                100% {
+                    box-shadow: 0 24px rgba(255,255,255,0), 24px 24px rgba(255,255,255,0), 24px 48px rgba(255,255,255,0), 0 48px rgba(255,255,255,0);
+                }
+            }
+
+            @@keyframes animloader2 {
+                0% {
+                    transform: translate(0,0);
+                }
+
+                25% {
+                    transform: translate(100%,0);
+                }
+
+                50% {
+                    transform: translate(100%,100%);
+                }
+
+                75% {
+                    transform: translate(0,100%);
+                }
+
+                100% {
+                    transform: translate(0,0);
+                }
+            }
+
+            .loader-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+
+
+
+                /* Move text upward */
+                .loader-content h4,
+                .loader-content small {
+                    transform: translateY(-20px);
+                }
+
+            #loader-container {
+                transition: all .4s ease;
+            }
+
+                #loader-container.hide {
+                    opacity: 0;
+                    visibility: hidden;
+                    pointer-events: none;
+                }
+    </style>
 
 </head>
 
 @{
-var username = Context.Session.GetString("Username");
-var role = Context.Session.GetString("Role");
-var isLoggedIn = !string.IsNullOrEmpty(username);
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+    var isLoggedIn = !string.IsNullOrEmpty(username);
 }
 
 <body>
 
-<div id="loader-container">
+    <div id="loader-container">
 
-<div class="loader-content">
+        <div class="loader-content">
 
-<div class="loader"></div>
+            <div class="loader"></div>
 
-<h4 class="fw-bold text-success mt-5 mb-1">
-Kirana Store
-</h4>
+            <h4 class="fw-bold text-success mt-5 mb-1">
+                Kirana Store
+            </h4>
 
-<small class="text-muted">
-Loading Application...
-</small>
+            <small class="text-muted">
+                Loading Application...
+            </small>
 
-</div>
+        </div>
 
-</div>
-<!-- ===================================
+    </div>
+    <!-- ===================================
         Navbar
    ====================================-->
 
-<header>
-<nav class="navbar navbar-expand-lg navbar-custom shadow">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom shadow">
 
-<div class="container-fluid d-flex align-items-center justify-content-between flex-wrap">
+            <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap">
 
-<div class="d-flex align-items-center flex-wrap">
+                <div class="d-flex align-items-center flex-wrap">
 
 
 
-<a class="navbar-brand d-flex align-items-center mb-0" asp-controller="Home" asp-action="Index">
+                    <a class="navbar-brand d-flex align-items-center mb-0" asp-controller="Home" asp-action="Index">
 
-<img src="~/images/logo.jpg"
-alt="Logo"
-style="height:30px;width:auto;border-radius:10px;margin-right:10px;"
-asp-append-version="true" />
+                        <img src="~/images/logo.jpg"
+                             alt="Logo"
+                             style="height:30px;width:auto;border-radius:10px;margin-right:10px;"
+                             asp-append-version="true" />
 
-<span>Kirana Store</span>
+                        <span>Kirana Store</span>
 
-</a>
+                    </a>
 
-</div>
+                </div>
+
+                <nav class="navbar navbar-expand-lg navbar-custom shadow">
+                    <ul class="navbar-nav mb-lg-0 ms-auto">
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item dropdown">
+
+                                <a class="nav-link dropdown-toggle d-flex align-items-center user-profile"
+                                   href="#"
+                                   role="button"
+                                   data-bs-toggle="dropdown">
+
+                                    <div class="profile-avatar">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+
+                                    <div class="ms-2" style="line-height:1.1;">
+                                        <div class="fw-semibold">
+                                            @User.Identity.Name
+                                        </div>
+                                        <small class="text-muted d-block">
+                                            Administrator
+                                        </small>
+                                    </div>
+
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end profile-dropdown shadow border-0">
+
+                                    <!-- Profile Header -->
+                                    <li class="px-3 py-3 bg-light border-bottom" style="border-radius:15px; margin-top:-7px;">
+
+                                        <div class="d-flex align-items-center">
+
+                                            <div class="profile-avatar-large me-3">
+                                                <i class="bi bi-person-fill"></i>
+                                            </div>
+
+                                            <div>
+                                                <div class="fw-bold">
+                                                    @User.Identity.Name
+                                                </div>
+
+                                                <small class="text-muted">
+                                                    System User
+                                                </small>
+                                            </div>
+
+                                        </div>
+
+                                    </li>
+
+                                    <!-- Settings -->
+                                    <li class="dropdown-submenu position-relative">
+
+                                        <a class="dropdown-item submenu-link d-flex justify-content-between align-items-center py-2" href="#">
+                                            <span>
+                                                <i class="bi bi-gear-fill me-2"></i>
+                                                Settings
+                                            </span>
+                                            <i class="bi bi-chevron-right"></i>
+                                        </a>
+
+                                        <ul class="dropdown-menu submenu glass-settings border-0 shadow-lg p-0">
+
+                                            <!-- Header -->
+                                            <li class="glass-header text-center py-3">
+
+                                                <div class="glass-icon mx-auto mb-2">
+                                                    <i class="bi bi-sliders"></i>
+                                                </div>
+
+                                                <h6 class="fw-bold mb-0">
+                                                    Application Settings
+                                                </h6>
+
+                                                <small class="text-muted">
+                                                    Configure your application
+                                                </small>
+
+                                            </li>
+
+                                            <!-- Language -->
+                                            <li class="px-3 py-3 border-bottom border-light">
+
+                                                <label class="fw-semibold mb-2 d-block">
+                                                    <i class="bi bi-translate text-success me-2"></i>
+                                                    Language
+                                                </label>
+
+                                                <div class="glass-language p-2 rounded-3">
+                                                    <div id="google_translate_element" style="border:1px solid black; border-radius:5px;"></div>
+                                                </div>
+
+                                            </li>
+
+                                            <!-- GST -->
+                                            <li class="px-3 py-3">
+
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                                    <div>
+
+                                                        <div class="fw-semibold">
+                                                            <i class="bi bi-receipt-cutoff text-success me-2"></i>
+                                                            GST Billing
+                                                        </div>
+
+                                                        <small class="text-muted">
+                                                            Enable or Disable GST
+                                                        </small>
+
+                                                    </div>
+
+                                                    <div class="form-check form-switch m-0">
+
+                                                        <input class="form-check-input"
+                                                               type="checkbox"
+                                                               id="gstToggle">
+
+                                                    </div>
+
+                                                </div>
+
+                                                <a asp-controller="GSTRegistration"
+                                                   asp-action="Create"
+                                                   class="btn btn-success rounded-pill w-100">
+
+                                                    <i class="bi bi-plus-circle me-2"></i>
+
+                                                    GST Registration
+
+                                                </a>
+
+                                            </li>
+
+                                        </ul>
+
+                                    </li>
+
+                                    <!-- Logo Upload -->
+                                    <li class="dropdown-submenu position-relative">
+
+                                        <a class="dropdown-item submenu-link"
+                                           href="#">
+
+                                            <i class="bi bi-image me-2"></i>
+                                            Company Logo
+
+                                            <i class="bi bi-chevron-right float-end"></i>
+
+                                        </a>
+
+                                        <ul class="dropdown-menu submenu shadow border-0">
+
+                                            <li class="p-3">
+
+                                                <form asp-controller="Logo"
+                                                      asp-action="UploadLogo"
+                                                      method="post"
+                                                      enctype="multipart/form-data">
+
+                                                    <input type="file"
+                                                           name="logoFile"
+                                                           class="form-control mb-2"
+                                                           accept=".png,.jpg,.jpeg"
+                                                           required />
+
+                                                    <button class="btn btn-success w-100">
+                                                        <i class="bi bi-upload me-1"></i>
+                                                        Upload Logo
+                                                    </button>
+
+                                                </form>
+
+                                            </li>
+
+                                        </ul>
+
+                                    </li>
+
+                                    <li><hr class="dropdown-divider"></li>
+
+                                    <!-- Register -->
+                                    <li>
+
+                                        <a class="dropdown-item"
+                                           asp-controller="User"
+                                           asp-action="Register">
+
+                                            <i class="bi bi-person-plus me-2 text-success"></i>
+                                            Register User
+
+                                        </a>
+
+                                    </li>
+
+                                    <!-- Logout -->
+                                    <li>
+
+                                        <a class="dropdown-item text-danger"
+                                           asp-controller="User"
+                                           asp-action="Logout">
+
+                                            <i class="bi bi-box-arrow-right me-2"></i>
+                                            Logout
+
+                                        </a>
+
+                                    </li>
+
+                                </ul>
+
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="User"
+                                   asp-action="Login">
+
+                                    <i class="bi bi-box-arrow-in-right me-1"></i>
+                                    Login
+
+                                </a>
+                            </li>
+                        }
+                    </ul>
                 </nav>
-                <!-- Right Side -->
-            <nav class="navbar navbar-expand-lg navbar-custom shadow">
-<ul class="navbar-nav mb-lg-0 ms-auto">
+            </div>
+            
+        </nav>
+            
 
-@if (User.Identity.IsAuthenticated)
-{
-<li class="nav-item dropdown">
 
-<a class="nav-link dropdown-toggle d-flex align-items-center user-profile"
-href="#"
-role="button"
-data-bs-toggle="dropdown">
 
-<div class="profile-avatar">
-<i class="bi bi-person-fill"></i>
-</div>
+        <nav class="navbar navbar-expand-lg navbar-2nd shadow">
 
-<div class="ms-2" style="line-height:1.1;">
-<div class="fw-semibold">
-@User.Identity.Name
-</div>
-<small class="text-muted d-block">
-Administrator
-</small>
-</div>
+            <div class="container-fluid">
 
-</a>
+                @if (isLoggedIn)
+                {
+                    <button class="navbar-toggler custom-toggler" type="button"
+                            id="mobileNavToggle"
+                            aria-controls="navbarNav"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
+                        <i class="bi bi-list"></i>
+                    </button>
+                }
 
-<ul class="dropdown-menu dropdown-menu-end profile-dropdown shadow border-0">
+                <!-- Dark overlay behind the sliding sidebar (mobile only) -->
+                <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
 
-<!-- Profile Header -->
-<li class="px-3 py-3 bg-light border-bottom" style="border-radius:15px; margin-top:-7px;">
+                <div class="navbar-collapse" id="navbarNav">
 
-<div class="d-flex align-items-center">
+                    @if (isLoggedIn)
+                    {
+                        <!-- Sidebar header, visible only on mobile -->
+                        <div class="mobile-nav-header d-lg-none">
+                            <span class="fw-bold text-success">
+                                <i class="bi bi-list me-2"></i>Menu
+                            </span>
+                            <button type="button" class="btn-close" id="mobileNavClose" aria-label="Close"></button>
+                        </div>
 
-<div class="profile-avatar-large me-3">
-<i class="bi bi-person-fill"></i>
-</div>
+                        <ul class="navbar-nav me-auto align-items-lg-center">
 
-<div>
-<div class="fw-bold">
-@User.Identity.Name
-</div>
+                            <!-- Dashboard -->
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Stock" asp-action="Chart">
 
-<small class="text-muted">
-System User
-</small>
-</div>
+                                    <i class="bi bi-speedometer2 me-0"></i>
+                                    Dashboard
+                                </a>
+                            </li>
 
-</div>
+                            <!-- Category -->
 
-</li>
+                            <li class="nav-item">
 
-<!-- Settings -->
-<li class="dropdown-submenu position-relative">
+                                <a class="nav-link" asp-controller="Category" asp-action="Index">
 
-<a class="dropdown-item submenu-link d-flex justify-content-between align-items-center py-2" href="#">
-<span>
-<i class="bi bi-gear-fill me-2"></i>
-Settings
-</span>
-<i class="bi bi-chevron-right"></i>
-</a>
+                                    <i class="bi bi-tags me-0"></i>
+                                    Category
 
-<ul class="dropdown-menu submenu glass-settings border-0 shadow-lg p-0">
+                                </a>
 
-<!-- Header -->
-<li class="glass-header text-center py-3">
+                            </li>
 
-<div class="glass-icon mx-auto mb-2">
-<i class="bi bi-sliders"></i>
-</div>
+                            <!-- Products -->
 
-<h6 class="fw-bold mb-0">
-Application Settings
-</h6>
+                            <li class="nav-item">
 
-<small class="text-muted">
-Configure your application
-</small>
+                                <a class="nav-link" asp-controller="Product" asp-action="Index">
 
-</li>
+                                    <i class="bi bi-cart-fill me-0"></i>
+                                    Products
 
-<!-- Language -->
-<li class="px-3 py-3 border-bottom border-light">
+                                </a>
 
-<label class="fw-semibold mb-2 d-block">
-<i class="bi bi-translate text-success me-2"></i>
-Language
-</label>
+                            </li>
 
-<div class="glass-language p-2 rounded-3">
-<div id="google_translate_element" style="border:1px solid black; border-radius:5px;"></div>
-</div>
+                            <!-- Billing -->
 
-</li>
+                            <li class="nav-item">
 
-<!-- GST -->
-<li class="px-3 py-3">
+                                <a class="nav-link" asp-controller="Sale" asp-action="Create">
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+                                    <i class="bi bi-cash-stack me-0"></i>
+                                    Billing Sale
 
-<div>
+                                </a>
 
-<div class="fw-semibold">
-<i class="bi bi-receipt-cutoff text-success me-2"></i>
-GST Billing
-</div>
+                            </li>
 
-<small class="text-muted">
-Enable or Disable GST
-</small>
+                            <!-- History -->
 
-</div>
+                            <li class="nav-item">
 
-<div class="form-check form-switch m-0">
+                                <a class="nav-link" asp-controller="Sale" asp-action="Index">
 
-<input class="form-check-input"
-type="checkbox"
-id="gstToggle">
+                                    <i class="bi bi-clock-history me-0"></i>
+                                    History
 
-</div>
+                                </a>
 
-</div>
+                            </li>
 
-<a asp-controller="GSTRegistration"
-asp-action="Create"
-class="btn btn-success rounded-pill w-100">
-
-<i class="bi bi-plus-circle me-2"></i>
-
-GST Registration
-
-</a>
-
-</li>
-
-</ul>
-
-</li>
-
-<!-- Logo Upload -->
-<li class="dropdown-submenu position-relative">
-
-<a class="dropdown-item submenu-link"
-href="#">
-
-<i class="bi bi-image me-2"></i>
-Company Logo
-
-<i class="bi bi-chevron-right float-end"></i>
-
-</a>
-
-<ul class="dropdown-menu submenu shadow border-0">
-
-<li class="p-3">
-
-<form asp-controller="Logo"
-asp-action="UploadLogo"
-method="post"
-enctype="multipart/form-data">
-
-<input type="file"
-name="logoFile"
-class="form-control mb-2"
-accept=".png,.jpg,.jpeg"
-required />
-
-<button class="btn btn-success w-100">
-<i class="bi bi-upload me-1"></i>
-Upload Logo
-</button>
-
-</form>
-
-</li>
-
-</ul>
-
-</li>
-
-<li><hr class="dropdown-divider"></li>
-
-<!-- Register -->
-<li>
-
-<a class="dropdown-item"
-asp-controller="User"
-asp-action="Register">
-
-<i class="bi bi-person-plus me-2 text-success"></i>
-Register User
-
-</a>
-
-</li>
-
-<!-- Logout -->
-<li>
-
-<a class="dropdown-item text-danger"
-asp-controller="User"
-asp-action="Logout">
-
-<i class="bi bi-box-arrow-right me-2"></i>
-Logout
-
-</a>
-
-</li>
-
-</ul>
-
-</li>
-}
-else
-{
-<li class="nav-item">
-<a class="nav-link"
-asp-controller="User"
-asp-action="Login">
-
-<i class="bi bi-box-arrow-in-right me-1"></i>
-Login
-
-</a>
-</li>
-}
-</ul>
-</nav>
-</div>
-
-
-
-<nav class="navbar navbar-expand-lg navbar-2nd shadow">
-
-<div class="container-fluid">
-
-@if (isLoggedIn)
-{
-<button class="navbar-toggler custom-toggler" type="button"
-id="mobileNavToggle"
-aria-controls="navbarNav"
-aria-expanded="false"
-aria-label="Toggle navigation">
-<i class="bi bi-list"></i>
-</button>
-}
-
-<!-- Dark overlay behind the sliding sidebar (mobile only) -->
-<div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
-
-<div class="navbar-collapse" id="navbarNav">
-
-@if (isLoggedIn)
-{
-<!-- Sidebar header, visible only on mobile -->
-<div class="mobile-nav-header d-lg-none">
-<span class="fw-bold text-success">
-<i class="bi bi-list me-2"></i>Menu
-</span>
-<button type="button" class="btn-close" id="mobileNavClose" aria-label="Close"></button>
-</div>
-
-<ul class="navbar-nav me-auto align-items-lg-center">
-
-<!-- Dashboard -->
-<li class="nav-item">
-<a class="nav-link" asp-controller="Stock" asp-action="Chart">
-
-<i class="bi bi-speedometer2 me-0"></i>
-Dashboard
-</a>
-</li>
-
-<!-- Category -->
-
-<li class="nav-item">
-
-<a class="nav-link" asp-controller="Category" asp-action="Index">
-
-<i class="bi bi-tags me-0"></i>
-Category
-
-</a>
-
-</li>
-
-<!-- Products -->
-
-<li class="nav-item">
-
-<a class="nav-link" asp-controller="Product" asp-action="Index">
-
-<i class="bi bi-cart-fill me-0"></i>
-Products
-
-</a>
-
-</li>
-
-<!-- Billing -->
-
-<li class="nav-item">
-
-<a class="nav-link" asp-controller="Sale" asp-action="Create">
-
-<i class="bi bi-cash-stack me-0"></i>
-Billing Sale
-
-</a>
-
-</li>
-
-<!-- History -->
-
-<li class="nav-item">
-
-<a class="nav-link" asp-controller="Sale" asp-action="Index">
-
-<i class="bi bi-clock-history me-0"></i>
-History
-
-</a>
-
-</li>
-
-<li class="nav-item">
-<a class="nav-link" asp-controller="Sale" asp-action="ProfitByDateRange">
-
-<i class="bi bi-graph-up-arrow me-0"></i>
-Profit By Date
-</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" asp-controller="BarcodeTest" asp-action="Index">
-
-<i class="bi bi-qr-code-scan me-1"></i>
-Mobile Scanner
-</a>
-</li>
-
-</ul>
-<ul class="navbar-nav mt-2 mt-lg-0 text-success">
-<li class="nav-item">
-<div class="d-flex align-items-center w-100">
-<div class="ms-lg-auto navbar-date">
-@DateTime.Now.ToString("dd MMM yyyy")
-</div>
-</div>
-</li>
-</ul>
-}
-
-</div>
-
-</div>
-
-</nav>
-
-</header>
-
-<!-- ===================================
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Sale" asp-action="ProfitByDateRange">
+
+                                    <i class="bi bi-graph-up-arrow me-0"></i>
+                                    Profit By Date
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="BarcodeTest" asp-action="Index">
+
+                                    <i class="bi bi-qr-code-scan me-1"></i>
+                                    Mobile Scanner
+                                </a>
+                            </li>
+
+                        </ul>
+                        <ul class="navbar-nav mt-2 mt-lg-0 text-success">
+                            <li class="nav-item">
+                                <div class="d-flex align-items-center w-100">
+                                    <div class="ms-lg-auto navbar-date">
+                                        @DateTime.Now.ToString("dd MMM yyyy")
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    }
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ===================================
         Body
    ====================================-->
 
-<div class="container mt-4" id="Body">
+    <div class="container mt-4" id="Body">
 
-@RenderBody()
+        @RenderBody()
 
-</div>
+    </div>
 
-<!-- ===================================
+    <!-- ===================================
         Footer
    ====================================-->
-@* <footer class="glass-footer py-3 mt-4 mb-5">
+    @* <footer class="glass-footer py-3 mt-4 mb-5">
 
        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
 
@@ -1328,294 +1330,294 @@ Mobile Scanner
 
    </footer> *@
 
-<!-- ===================================
+    <!-- ===================================
         Google Translate
    ====================================-->
 
-<script type="text/javascript">
+    <script type="text/javascript">
 
-       function googleTranslateElementInit() {
+            function googleTranslateElementInit() {
 
-           new google.translate.TranslateElement(
-               {
-                   pageLanguage: 'en',
-                   includedLanguages: 'en,hi,mr',
-                   autoDisplay: false
-               },
-               'google_translate_element'
-           );
-       }
+                new google.translate.TranslateElement(
+                    {
+                        pageLanguage: 'en',
+                        includedLanguages: 'en,hi,mr',
+                        autoDisplay: false
+                    },
+                    'google_translate_element'
+                );
+            }
 
-       // =====================================
-       // GET CURRENT SELECTED LANGUAGE
-       // =====================================
+            // =====================================
+            // GET CURRENT SELECTED LANGUAGE
+            // =====================================
 
-       function getCurrentLanguage() {
+            function getCurrentLanguage() {
 
-           const googleDropdown =
-               document.querySelector(".goog-te-combo");
+                const googleDropdown =
+                    document.querySelector(".goog-te-combo");
 
-           if (googleDropdown) {
+                if (googleDropdown) {
 
-               return googleDropdown.value;
-           }
+                    return googleDropdown.value;
+                }
 
-           return "en";
-       }
-
-
-
-       function changeTranslateText() {
-
-           const interval = setInterval(() => {
-
-               const selectBox =
-                   document.querySelector(".goog-te-combo");
-
-               if (selectBox) {
-
-                   // Change default option text
-
-                   if (selectBox.options[0]) {
-                       selectBox.options[0].text = "ENG";
-                   }
-
-                   clearInterval(interval);
-               }
-
-           }, 500);
-       }
-
-       window.addEventListener("load", changeTranslateText);
+                return "en";
+            }
 
 
-       // =====================================
-       // TOUCH-FRIENDLY SUBMENUS
-       // (hover-based CSS submenus don't work on
-       // phones/tablets, so toggle them on click too)
-       // =====================================
 
-       document.addEventListener("DOMContentLoaded", function () {
+            function changeTranslateText() {
 
-           document.querySelectorAll(".submenu-link").forEach(function (link) {
+                const interval = setInterval(() => {
 
-               link.addEventListener("click", function (e) {
+                    const selectBox =
+                        document.querySelector(".goog-te-combo");
 
-                   e.preventDefault();
-                   e.stopPropagation();
+                    if (selectBox) {
 
-                   const parent = this.closest(".dropdown-submenu");
-                   const alreadyOpen = parent.classList.contains("show");
+                        // Change default option text
 
-                   document
-                       .querySelectorAll(".dropdown-submenu.show")
-                       .forEach(function (el) { el.classList.remove("show"); });
+                        if (selectBox.options[0]) {
+                            selectBox.options[0].text = "ENG";
+                        }
 
-                   if (!alreadyOpen) {
-                       parent.classList.add("show");
-                   }
-               });
-           });
+                        clearInterval(interval);
+                    }
 
-           // Close open submenus when the main dropdown closes
-           document.querySelectorAll(".dropdown").forEach(function (dd) {
-               dd.addEventListener("hidden.bs.dropdown", function () {
-                   document
-                       .querySelectorAll(".dropdown-submenu.show")
-                       .forEach(function (el) { el.classList.remove("show"); });
-               });
-           });
-       });
+                }, 500);
+            }
 
-   </script>
+            window.addEventListener("load", changeTranslateText);
 
-<script>
 
-       // =====================================
-       // MOBILE SLIDE-IN SIDEBAR (2nd navbar)
-       // =====================================
+            // =====================================
+            // TOUCH-FRIENDLY SUBMENUS
+            // (hover-based CSS submenus don't work on
+            // phones/tablets, so toggle them on click too)
+            // =====================================
 
-       (function () {
+            document.addEventListener("DOMContentLoaded", function () {
 
-           const toggleBtn = document.getElementById("mobileNavToggle");
-           const closeBtn = document.getElementById("mobileNavClose");
-           const backdrop = document.getElementById("mobileNavBackdrop");
-           const sidebar = document.getElementById("navbarNav");
+                document.querySelectorAll(".submenu-link").forEach(function (link) {
 
-           if (!toggleBtn || !sidebar) return;
+                    link.addEventListener("click", function (e) {
 
-           function openSidebar() {
-               sidebar.classList.add("show-mobile");
-               backdrop.classList.add("show");
-               document.body.style.overflow = "hidden";
-               toggleBtn.setAttribute("aria-expanded", "true");
-           }
+                        e.preventDefault();
+                        e.stopPropagation();
 
-           function closeSidebar() {
-               sidebar.classList.remove("show-mobile");
-               backdrop.classList.remove("show");
-               document.body.style.overflow = "";
-               toggleBtn.setAttribute("aria-expanded", "false");
-           }
+                        const parent = this.closest(".dropdown-submenu");
+                        const alreadyOpen = parent.classList.contains("show");
 
-           toggleBtn.addEventListener("click", function () {
-               if (sidebar.classList.contains("show-mobile")) {
-                   closeSidebar();
-               } else {
-                   openSidebar();
-               }
-           });
+                        document
+                            .querySelectorAll(".dropdown-submenu.show")
+                            .forEach(function (el) { el.classList.remove("show"); });
 
-           if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
-           if (backdrop) backdrop.addEventListener("click", closeSidebar);
+                        if (!alreadyOpen) {
+                            parent.classList.add("show");
+                        }
+                    });
+                });
 
-           // Auto-close after tapping a nav link on mobile
-           sidebar.querySelectorAll(".nav-link").forEach(function (link) {
-               link.addEventListener("click", function () {
-                   if (window.innerWidth < 992) {
-                       closeSidebar();
-                   }
-               });
-           });
+                // Close open submenus when the main dropdown closes
+                document.querySelectorAll(".dropdown").forEach(function (dd) {
+                    dd.addEventListener("hidden.bs.dropdown", function () {
+                        document
+                            .querySelectorAll(".dropdown-submenu.show")
+                            .forEach(function (el) { el.classList.remove("show"); });
+                    });
+                });
+            });
 
-           // Reset sidebar state if the window grows to desktop width
-           window.addEventListener("resize", function () {
-               if (window.innerWidth >= 992) {
-                   closeSidebar();
-               }
-           });
+    </script>
 
-       })();
+    <script>
 
-   </script>
+            // =====================================
+            // MOBILE SLIDE-IN SIDEBAR (2nd navbar)
+            // =====================================
 
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+            (function () {
 
-<!-- ===================================
+                const toggleBtn = document.getElementById("mobileNavToggle");
+                const closeBtn = document.getElementById("mobileNavClose");
+                const backdrop = document.getElementById("mobileNavBackdrop");
+                const sidebar = document.getElementById("navbarNav");
+
+                if (!toggleBtn || !sidebar) return;
+
+                function openSidebar() {
+                    sidebar.classList.add("show-mobile");
+                    backdrop.classList.add("show");
+                    document.body.style.overflow = "hidden";
+                    toggleBtn.setAttribute("aria-expanded", "true");
+                }
+
+                function closeSidebar() {
+                    sidebar.classList.remove("show-mobile");
+                    backdrop.classList.remove("show");
+                    document.body.style.overflow = "";
+                    toggleBtn.setAttribute("aria-expanded", "false");
+                }
+
+                toggleBtn.addEventListener("click", function () {
+                    if (sidebar.classList.contains("show-mobile")) {
+                        closeSidebar();
+                    } else {
+                        openSidebar();
+                    }
+                });
+
+                if (closeBtn) closeBtn.addEventListener("click", closeSidebar);
+                if (backdrop) backdrop.addEventListener("click", closeSidebar);
+
+                // Auto-close after tapping a nav link on mobile
+                sidebar.querySelectorAll(".nav-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (window.innerWidth < 992) {
+                            closeSidebar();
+                        }
+                    });
+                });
+
+                // Reset sidebar state if the window grows to desktop width
+                window.addEventListener("resize", function () {
+                    if (window.innerWidth >= 992) {
+                        closeSidebar();
+                    }
+                });
+
+            })();
+
+    </script>
+
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- ===================================
         Scripts
    ====================================-->
 
-<script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
-<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 
-<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
 
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-@await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("Scripts", required: false)
 
-<script>
+    <script>
 
-       document.addEventListener("DOMContentLoaded", function () {
+            document.addEventListener("DOMContentLoaded", function () {
 
-           const loader =
-               document.getElementById("loader-container");
+                const loader =
+                    document.getElementById("loader-container");
 
-           if (!loader) return;
+                if (!loader) return;
 
-           // Hide after page load
-           window.addEventListener("load", function () {
+                // Hide after page load
+                window.addEventListener("load", function () {
 
-               setTimeout(() => {
+                    setTimeout(() => {
 
-                   loader.classList.add("hide");
+                        loader.classList.add("hide");
 
-               }, 500);
+                    }, 500);
 
-           });
+                });
 
-           // Navigation links
-           document
-           .querySelectorAll("a.nav-link, .dropdown-item")
-           .forEach(link => {
+                // Navigation links
+                document
+                .querySelectorAll("a.nav-link, .dropdown-item")
+                .forEach(link => {
 
-               link.addEventListener("click", function () {
+                    link.addEventListener("click", function () {
 
-                   const href = this.getAttribute("href");
+                        const href = this.getAttribute("href");
 
-                   // Ignore dropdown toggle
-                   if (!href || href === "#") {
-                       return;
-                   }
+                        // Ignore dropdown toggle
+                        if (!href || href === "#") {
+                            return;
+                        }
 
-                   loader.classList.remove("hide");
-               });
+                        loader.classList.remove("hide");
+                    });
 
-           });
+                });
 
-           // Form submits (Login, Register, Create Sale, etc.)
-           document
-               .querySelectorAll("form")
-               .forEach(form => {
+                // Form submits (Login, Register, Create Sale, etc.)
+                document
+                    .querySelectorAll("form")
+                    .forEach(form => {
 
-                   form.addEventListener("submit", function () {
+                        form.addEventListener("submit", function () {
 
-                       if (form.checkValidity()) {
+                            if (form.checkValidity()) {
 
-                           loader.classList.remove("hide");
+                                loader.classList.remove("hide");
 
-                       }
+                            }
 
-                   });
+                        });
 
-               });
+                    });
 
-       });
-
-
-       let gstId = 0;
-
-       $(document).ready(function () {
-
-           // Load current GST status
-           $.get("/GSTRegistration/GetCurrent", function (res) {
-
-               gstId = res.gstRegistrationId;
-
-               $("#gstToggle").prop("checked", res.isGstEnabled);
-
-           });
-
-           // Toggle GST
-           $("#gstToggle").change(function () {
-
-               $.ajax({
-
-                   url: "/GSTRegistration/EnableDisable",
-
-                   type: "POST",
-
-                   data: {
-                       id: gstId,
-                       status: $(this).is(":checked")
-                   },
-
-                   success: function () {
-
-                       console.log("GST Status Updated");
-
-                   },
-
-                   error: function () {
-
-                       alert("Unable to update GST Status");
-
-                   }
-
-               });
-
-           });
-
-       });
+            });
 
 
+            let gstId = 0;
 
-   </script>
+            $(document).ready(function () {
+
+                // Load current GST status
+                $.get("/GSTRegistration/GetCurrent", function (res) {
+
+                    gstId = res.gstRegistrationId;
+
+                    $("#gstToggle").prop("checked", res.isGstEnabled);
+
+                });
+
+                // Toggle GST
+                $("#gstToggle").change(function () {
+
+                    $.ajax({
+
+                        url: "/GSTRegistration/EnableDisable",
+
+                        type: "POST",
+
+                        data: {
+                            id: gstId,
+                            status: $(this).is(":checked")
+                        },
+
+                        success: function () {
+
+                            console.log("GST Status Updated");
+
+                        },
+
+                        error: function () {
+
+                            alert("Unable to update GST Status");
+
+                        }
+
+                    });
+
+                });
+
+            });
+
+
+
+    </script>
 
 </body>
 
